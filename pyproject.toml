@@ -8,4 +8,5 @@ dependencies = [
     "dotenv>=0.9.9",
     "langchain[openai]>=0.3.27",
     "langgraph>=0.6.7",
+    "numpy>=2.3.3",
 ]

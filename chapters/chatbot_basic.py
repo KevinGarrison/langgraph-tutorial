@@ -4,7 +4,6 @@ from langgraph.graph.message import add_messages
 from typing_extensions import TypedDict
 from dotenv import load_dotenv
 from typing import Annotated
-import os
 
 load_dotenv()
 
@@ -37,7 +36,7 @@ graph_builder.add_edge("chatbot", END)
 graph = graph_builder.compile()
 
 def stream_graph_updates(user_input: str):
-    for event in graph.stream({"messages": [{"role": "user", "content": user_input}]}):
+    for event in graph.invoke({"messages": [{"role": "user", "content": user_input}]}):
         for value in event.values():
             print("Assistant:", value["messages"][-1].content)
 
